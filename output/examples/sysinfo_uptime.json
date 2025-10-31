@@ -1,0 +1,8 @@
+{
+  "command": "uptime",
+  "timestamp": "2025-10-31T23:31:57.005177",
+  "stdout": " 23:31:57 up 4 min,  0 user,  load average: 0.00, 0.00, 0.00\n",
+  "stderr": "",
+  "return_code": 0,
+  "success": true
+}

@@ -1,0 +1,12 @@
+
+Command: nmap -sn  192.168.0.1/24
+Timestamp: 2025-10-31T23:30:29.019771
+Return Code: 127
+Success: False
+
+STDOUT:
+
+
+STDERR:
+/bin/sh: 1: nmap: not found
+

@@ -158,6 +158,54 @@ STDERR:
 """
         self.write_to_file(f"{filename}.txt", text_content)
 
+    def run_nmap_scan(self, target: str, scan_type: str = "ping",
+                      additional_flags: str = "", timeout: int = 300) -> Dict[str, Any]:
+        """
+        Run an nmap scan on the specified target.
+
+        Args:
+            target: Target IP address or range (e.g., "192.168.0.1/24")
+            scan_type: Type of scan - "ping", "port", "service", "full"
+            additional_flags: Additional nmap flags to include
+            timeout: Command timeout in seconds
+
+        Returns:
+            Dictionary containing scan results
+        """
+        scan_options = {
+            "ping": "-sn",  # Ping sweep (no port scan)
+            "port": "-sS",  # SYN scan
+            "service": "-sV",  # Service version detection
+            "full": "-A"  # Aggressive scan (OS detection, version detection, script scanning, and traceroute)
+        }
+
+        flags = scan_options.get(scan_type, "-sn")
+
+        # Build the nmap command
+        nmap_command = f"nmap {flags} {additional_flags} {target}"
+
+        print(f"[+] Starting {scan_type} scan on {target}")
+
+        result = self.run_bash_command(nmap_command, timeout=timeout)
+
+        # Add scan metadata
+        result["scan_type"] = scan_type
+        result["target"] = target
+
+        return result
+
+    def ping_sweep(self, ip_range: str) -> Dict[str, Any]:
+        """
+        Perform a ping sweep on the specified IP range.
+
+        Args:
+            ip_range: IP range to scan (e.g., "192.168.0.1/24")
+
+        Returns:
+            Dictionary containing scan results
+        """
+        return self.run_nmap_scan(ip_range, scan_type="ping")
+
 
 def main():
     """Main function to demonstrate agent capabilities."""
@@ -172,8 +220,14 @@ def main():
     whoami_result = agent.run_bash_command("whoami")
     agent.save_command_result(whoami_result, "whoami_output")
 
+    # Test 2: Run nmap ping sweep
+    print("\n[2] Running nmap ping sweep on 192.168.0.1/24...")
+    nmap_result = agent.ping_sweep("192.168.0.1/24")
+    agent.save_command_result(nmap_result, "nmap_ping_sweep")
+
     print("\n" + "=" * 60)
     print("Agent demonstration complete!")
+    print(f"Results saved to: {agent.output_dir}/")
     print("=" * 60)
 
 

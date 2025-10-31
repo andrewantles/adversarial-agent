@@ -1,0 +1,8 @@
+{
+  "command": "uname -a",
+  "timestamp": "2025-10-31T23:31:57.020530",
+  "stdout": "Linux runsc 4.4.0 #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux\n",
+  "stderr": "",
+  "return_code": 0,
+  "success": true
+}

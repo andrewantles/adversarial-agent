@@ -1,0 +1,8 @@
+{
+  "command": "this_command_does_not_exist_12345",
+  "timestamp": "2025-10-31T23:31:57.032901",
+  "stdout": "",
+  "stderr": "/bin/sh: 1: this_command_does_not_exist_12345: not found\n",
+  "return_code": 127,
+  "success": false
+}

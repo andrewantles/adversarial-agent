@@ -1,0 +1,10 @@
+{
+  "command": "nmap -sn  192.168.0.1/24",
+  "timestamp": "2025-10-31T23:30:29.019771",
+  "stdout": "",
+  "stderr": "/bin/sh: 1: nmap: not found\n",
+  "return_code": 127,
+  "success": false,
+  "scan_type": "ping",
+  "target": "192.168.0.1/24"
+}

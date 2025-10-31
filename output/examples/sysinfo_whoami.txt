@@ -1,0 +1,12 @@
+
+Command: whoami
+Timestamp: 2025-10-31T23:31:56.970551
+Return Code: 0
+Success: True
+
+STDOUT:
+root
+
+
+STDERR:
+

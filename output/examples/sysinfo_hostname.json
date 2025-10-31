@@ -1,0 +1,8 @@
+{
+  "command": "hostname",
+  "timestamp": "2025-10-31T23:31:56.983240",
+  "stdout": "runsc\n",
+  "stderr": "",
+  "return_code": 0,
+  "success": true
+}

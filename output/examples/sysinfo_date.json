@@ -1,0 +1,8 @@
+{
+  "command": "date",
+  "timestamp": "2025-10-31T23:31:56.994107",
+  "stdout": "Fri Oct 31 23:31:57 UTC 2025\n",
+  "stderr": "",
+  "return_code": 0,
+  "success": true
+}
