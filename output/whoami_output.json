@@ -1,0 +1,8 @@
+{
+  "command": "whoami",
+  "timestamp": "2025-10-31T23:28:47.038977",
+  "stdout": "root\n",
+  "stderr": "",
+  "return_code": 0,
+  "success": true
+}
